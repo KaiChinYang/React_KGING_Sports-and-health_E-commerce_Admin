@@ -14,6 +14,7 @@ export default function AdminOrder() {
       setOrders(res.data.orders);
     } catch (error) {
       showError("取得訂單失敗");
+      alert(error.response?.data?.message);
     }
   }, [showError]);
 
