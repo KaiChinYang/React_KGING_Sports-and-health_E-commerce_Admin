@@ -12,7 +12,7 @@ export default function ProtectedRoute({ children }) {
         await api.checkLogin();
         setIsAuth(true);
       } catch (error) {
-        console.dir(error.response?.data.message);
+        alert(error.response?.data.message);
       } finally{
         setLoading(false);
       }

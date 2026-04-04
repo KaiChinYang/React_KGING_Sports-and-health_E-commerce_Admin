@@ -30,7 +30,7 @@ export default function LoginPage() {
       setAuthCookie(token, expired);
       navigate("/products");
     } catch (error) {
-      console.dir(error.response);
+      alert(error.response?.data.message);
       showError("帳號或密碼錯誤", error.response?.data.message);
     }
   };

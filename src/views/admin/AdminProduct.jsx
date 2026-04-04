@@ -10,39 +10,6 @@ export default function AdminProduct() {
   // const [tempImgUrl, setTempImgUrl] = useState(null);
   const { showError, showSuccess } = useMessage();
 
-  // const getProducts = async (page = 1) => {
-  //   try {
-  //     const res = await api.getProducts(page);
-  //     setProducts(res.data.products);
-  //     setPagination(res.data.pagination);
-  //     showSuccess("取得成功");
-  //   } catch (error) {
-  //     console.dir(error.response);
-  //     showError(error.response.data.message);
-  //   }
-  // };
-  // const updateProducts = async (id, product, type) => {
-  //   if (!product) {
-  //     throw new Error("product is null");
-  //   }
-  //   const productData = {
-  //     data: {
-  //       ...product,
-  //       origin_price: Number(product.origin_price || 0),
-  //       price: Number(product.price || 0),
-  //       is_enabled: product.is_enabled ? 1 : 0,
-  //       imagesUrl: [...product.imagesUrl.filter((url) => url !== undefined)],
-  //     },
-  //   };
-  //   try {
-  //     const res = await api.updateProduct(type, id, productData);
-  //     console.log(res.data.message);
-  //     alert(res.data.message);
-  //     await getProducts();
-  //   } catch (error) {
-  //     console.dir(error.response?.data.message);
-  //   }
-  // };
   const getProducts = useCallback(
     async (page = 1) => {
       try {
@@ -58,7 +25,7 @@ export default function AdminProduct() {
           showSuccess("取得成功");
         });
       } catch (error) {
-        console.error(error.response);
+        alert(error.response);
         const msg = error.response?.data?.message || "取得失敗";
         Promise.resolve().then(() => {
           showError(msg);
@@ -70,33 +37,21 @@ export default function AdminProduct() {
   const deleteProduct = async (id) => {
     try {
       const res = await api.deleteProduct(id);
-      console.log(res.data.message);
       // dispatch(createAsyncMessage(res.data));
       showSuccess(res.data.message);
       await getProducts();
     } catch (error) {
-      console.dir(error.response?.data.message);
+      alert(error.response?.data?.message);
       showError(error.response.data.message);
     }
   };
-  // const handleUpdateProduct = async (product, type, closeModal) => {
-  //   if (!product) {
-  //     console.error("product is null");
-  //     return;
-  //   }
-  //   try {
-  //     await updateProducts(product.id, product, type);
-  //     closeModal(); // ⭐ 成功後關 modal
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
+
   const handleDeleteProduct = async (product, closeModal) => {
     try {
       await deleteProduct(product.id);
       closeModal(); // ⭐ 成功後關 modal
     } catch (error) {
-      console.error(error);
+      alert(error.response?.data?.message);
     }
   };
 

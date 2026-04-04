@@ -15,7 +15,7 @@ export default function AdminLayout() {
       navigate("/login");
     } catch (error) {
       showError("登出失敗，請稍後再試");
-      console.log(error)
+      alert(error.response?.data?.message || "登出失敗");
     }
   }
   return (

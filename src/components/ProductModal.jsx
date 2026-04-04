@@ -34,7 +34,7 @@ export default function ProductModal({
       await getProducts();
       closeModal(); // ⭐ 成功後關 modal
     } catch (error) {
-      console.dir(error.response?.data.message);
+      alert(error.response?.data?.message);
       showError(type==="edit"? "更新產品失敗":"新增產品失敗");
     }
   };
@@ -46,7 +46,7 @@ export default function ProductModal({
     try {
       await updateProducts(product.id, product, type);
     } catch (error) {
-      console.error(error);
+      alert(error.response?.data?.message);
     }
   };
   function handleModalInputChage(e) {
@@ -111,10 +111,9 @@ export default function ProductModal({
       const formData = new FormData();
       formData.append("file-to-upload", file);
       const res = await api.uploadImage(formData);
-      console.log(res.data);
       setTempleteProduct((pre) => ({ ...pre, imageUrl: res.data.imageUrl }));
     } catch (error) {
-      console.dir(error.response?.data.message);
+      alert(error.response?.data?.message?.message);
       alert("圖片上傳失敗，請稍後再試");
     }
   };

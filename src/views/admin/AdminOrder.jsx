@@ -13,7 +13,6 @@ export default function AdminOrder() {
       const res = await api.getOrders();
       setOrders(res.data.orders);
     } catch (error) {
-      console.error(error);
       showError("取得訂單失敗");
     }
   }, [showError]);
@@ -25,7 +24,7 @@ export default function AdminOrder() {
         await getOrders();
       } catch (error) {
         // 這裡不需要額外處理，因為 getOrders 內部應該已經有 try-catch 了
-        console.error("Fetch failed", error);
+        alert("Fetch failed", error?.response?.data?.message);
       }
     };
 
@@ -41,7 +40,7 @@ export default function AdminOrder() {
       await getOrders();
     } catch (error) {
       showError("刪除訂單失敗");
-      console.log(error);
+      alert(error.response?.data?.message);
     }
   }
   

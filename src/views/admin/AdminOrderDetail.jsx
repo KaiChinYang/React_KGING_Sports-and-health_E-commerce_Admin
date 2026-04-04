@@ -87,7 +87,6 @@ export default function AdminOrderDetail() {
       },
       total: newTotal,
     };
-    console.log("payload", data);
     try {
       await api.updateOrder(id, data);
       showSuccess("成功更新訂單");
